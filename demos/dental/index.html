@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clínica Sonríe · Demo de web para odontología · Ignacio Cena Webs</title>
+  <meta name="description" content="Web de demostración para una clínica dental, hecha por Ignacio Cena Webs. Negocio ficticio.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../demo-base.css?v=20261212b">
+  <link rel="stylesheet" href="style.css?v=20261212b">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <div class="demo-bar">
+    <span><strong>Web de demostración.</strong> Clínica Sonríe es un negocio ficticio.</span>
+    <a href="../../#conceptos">Hecha por Ignacio Cena Webs</a>
+  </div>
+
+  <header class="d-nav">
+    <div class="container d-nav-inner">
+      <a class="logo" href="#inicio" aria-label="Clínica Sonríe, inicio">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4c-3.5 0-6 2.8-6 6.6 0 3.3 1.3 5.4 2.2 8.6.8 3 1.2 8.8 3.6 8.8 2.6 0 2.4-6.6 4.2-6.6s1.6 6.6 4.2 6.6c2.4 0 2.8-5.8 3.6-8.8.9-3.2 2.2-5.3 2.2-8.6C23 6.8 20.5 4 17 4c-1.8 0-2.7 1-4 1S10.8 4 9 4z"/></svg>
+        <span>Clínica <b>Sonríe</b></span>
+      </a>
+      <nav class="d-links" aria-label="Principal">
+        <a href="#tratamientos">Tratamientos</a>
+        <a href="#primera-consulta">Primera consulta</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#preguntas">Preguntas</a>
+      </nav>
+      <a class="btn btn-primary d-cta-desk" href="#turnos">Pedir turno</a>
+      <button class="d-burger" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+    </div>
+    <nav class="container d-mobile" aria-label="Menú">
+      <a href="#tratamientos">Tratamientos</a>
+      <a href="#primera-consulta">Primera consulta</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#preguntas">Preguntas</a>
+      <a href="#turnos">Pedir turno</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Odontología integral en Río Cuarto</p>
+          <h1>Tu sonrisa, en <em>buenas manos</em>.</h1>
+          <p class="lead">Tratamientos para toda la familia, con turnos que pedís en un minuto por WhatsApp y un equipo que te explica todo antes de empezar.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#turnos">Pedir turno</a>
+            <a class="btn btn-soft" href="#tratamientos">Ver tratamientos</a>
+          </div>
+          <ul class="hero-facts">
+            <li><b>Lun a vie</b> 9 a 20 h</li>
+            <li><b>Sábados</b> 9 a 13 h</li>
+            <li><b>Obras sociales</b> y prepagas</li>
+          </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="blob"></div>
+          <svg class="tooth" viewBox="0 0 200 220">
+            <defs>
+              <linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dff3ef"/></linearGradient>
+            </defs>
+            <path d="M58 18c-26 0-44 21-44 49 0 24 10 40 16 63 6 22 9 66 27 66 19 0 18-49 31-49s12 49 31 49c18 0 21-44 27-66 6-23 16-39 16-63 0-28-18-49-44-49-13 0-20 7-30 7s-17-7-30-7z" fill="url(#tg)" stroke="#0f9d8a" stroke-width="3"/>
+            <path d="M60 52c8-8 22-8 30-2" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+          </svg>
+          <div class="float-card fc-1"><b>Turno confirmado</b><span>Mié 14 · 18:30 h</span></div>
+          <div class="float-card fc-2"><b>Limpieza y control</b><span>45 minutos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tratamientos">
+      <div class="container">
+        <div class="head rv">
+          <p class="kicker">Tratamientos</p>
+          <h2>Todo lo que tu boca necesita, en un solo lugar.</h2>
+        </div>
+        <div class="cards">
+          <article class="card rv"><span class="ico">01</span><h3>Limpieza y control</h3><p>Revisión completa, limpieza profesional y un plan claro para cuidar tus dientes.</p></article>
+          <article class="card rv"><span class="ico">02</span><h3>Ortodoncia</h3><p>Brackets tradicionales, estéticos o alineadores invisibles, según tu caso.</p></article>
+          <article class="card rv"><span class="ico">03</span><h3>Implantes</h3><p>Recuperá piezas perdidas con implantes y coronas que se ven naturales.</p></article>
+          <article class="card rv"><span class="ico">04</span><h3>Blanqueamiento</h3><p>Una sonrisa más luminosa con un tratamiento seguro y supervisado.</p></article>
+          <article class="card rv"><span class="ico">05</span><h3>Odontopediatría</h3><p>Atención para los más chicos, con paciencia y sin apuro.</p></article>
+          <article class="card rv"><span class="ico">06</span><h3>Urgencias</h3><p>Dolor o una pieza rota: escribinos y te damos el primer turno disponible.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="primera-consulta">
+      <div class="container split">
+        <div class="head rv">
+          <p class="kicker">Tu primera consulta</p>
+          <h2>Sin sorpresas: sabés qué vas a hacer y cuánto cuesta.</h2>
+        </div>
+        <ol class="steps">
+          <li class="rv"><b>1</b><div><h3>Pedís turno</h3><p>Elegís el tratamiento y el horario, y te confirmamos por WhatsApp.</p></div></li>
+          <li class="rv"><b>2</b><div><h3>Te revisamos</h3><p>Hacemos un diagnóstico completo y respondemos todas tus dudas.</p></div></li>
+          <li class="rv"><b>3</b><div><h3>Plan y presupuesto</h3><p>Te damos el plan por escrito, con etapas y precio, antes de empezar.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="equipo">
+      <div class="container">
+        <div class="head rv">
+          <p class="kicker">Equipo</p>
+          <h2>Profesionales que te explican cada paso.</h2>
+        </div>
+        <div class="team">
+          <article class="member rv"><div class="avatar">LM</div><h3>Dra. Laura Méndez</h3><p>Odontología general y estética</p></article>
+          <article class="member rv"><div class="avatar">PR</div><h3>Dr. Pablo Ríos</h3><p>Ortodoncia</p></article>
+          <article class="member rv"><div class="avatar">CS</div><h3>Dra. Carla Sosa</h3><p>Implantes y cirugía</p></article>
+        </div>
+        <p class="fine">Nombres de ejemplo para la demostración.</p>
+      </div>
+    </section>
+
+    <section class="section turnos" id="turnos">
+      <div class="container split">
+        <div class="head rv">
+          <p class="kicker">Turnos</p>
+          <h2>Pedí tu turno en un minuto.</h2>
+          <p>Completá los datos y te llega la confirmación por WhatsApp. Sin llamadas ni esperas.</p>
+          <ul class="contact-list">
+            <li><b>Dirección</b> Av. Ejemplo 1234, Río Cuarto</li>
+            <li><b>Horario</b> Lun a vie 9 a 20 h · Sáb 9 a 13 h</li>
+          </ul>
+        </div>
+        <form class="d-form panel rv" data-wa="Hola, quiero pedir un turno en Clínica Sonríe.">
+          <label class="d-field">Nombre y apellido
+            <input name="nombre" required autocomplete="name" data-label="Nombre" placeholder="Ej.: Martina López">
+          </label>
+          <label class="d-field">Tratamiento
+            <select name="tratamiento" data-label="Tratamiento" required>
+              <option value="">Elegí una opción</option>
+              <option>Limpieza y control</option>
+              <option>Ortodoncia</option>
+              <option>Implantes</option>
+              <option>Blanqueamiento</option>
+              <option>Odontopediatría</option>
+              <option>Urgencia</option>
+            </select>
+          </label>
+          <fieldset class="d-field" data-label="Horario preferido" style="border:0;padding:0">
+            <legend style="margin-bottom:.4rem">Horario preferido</legend>
+            <div class="d-chips">
+              <label><input type="radio" name="horario" value="Mañana" checked> Mañana</label>
+              <label><input type="radio" name="horario" value="Tarde"> Tarde</label>
+              <label><input type="radio" name="horario" value="Sábado"> Sábado</label>
+            </div>
+          </fieldset>
+          <label class="d-field">Obra social (opcional)
+            <input name="obra" data-label="Obra social" placeholder="Ej.: nombre de tu obra social">
+          </label>
+          <button class="btn btn-primary" type="submit">Pedir turno por WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="preguntas">
+      <div class="container split">
+        <div class="head rv">
+          <p class="kicker">Preguntas frecuentes</p>
+          <h2>Lo que nos consultan seguido.</h2>
+        </div>
+        <div class="faq rv">
+          <details><summary>¿Atienden obras sociales?</summary><p>Sí, trabajamos con las principales obras sociales y prepagas. Escribinos con el nombre de la tuya y te confirmamos la cobertura.</p></details>
+          <details><summary>¿Cuánto dura la primera consulta?</summary><p>Alrededor de 45 minutos, con revisión completa y presupuesto por escrito.</p></details>
+          <details><summary>¿Atienden urgencias?</summary><p>Sí. Escribinos por WhatsApp y te damos el primer turno disponible del día.</p></details>
+          <details><summary>¿Puedo pagar en cuotas?</summary><p>Los tratamientos largos, como ortodoncia o implantes, se pueden pagar en etapas.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="container foot-inner">
+      <span class="logo small">Clínica <b>Sonríe</b></span>
+      <span>Av. Ejemplo 1234, Río Cuarto · Lun a vie 9 a 20 h</span>
+    </div>
+  </footer>
+  <div class="demo-foot">Demo hecha por <a href="../../">Ignacio Cena Webs</a>. ¿Querés una así para tu negocio? <a href="https://wa.me/5493584250898?text=Hola%20Ignacio%2C%20vi%20la%20demo%20de%20cl%C3%ADnica%20dental" target="_blank" rel="noopener">Escribime</a></div>
+
+  <a class="wa-fab" href="#turnos" aria-label="Pedir turno por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+  </a>
+
+  <dialog class="wa-modal" aria-label="Vista previa del mensaje">
+    <div class="wa-sheet">
+      <div class="wa-head"><span class="wa-av">CS</span><div>Clínica Sonríe<small>Así llega tu pedido al WhatsApp del consultorio</small></div></div>
+      <div class="wa-body"><div class="wa-bubble"><span></span><time></time></div></div>
+      <div class="wa-note">En la web real, este botón abre WhatsApp con el mensaje listo para enviar.<button type="button" data-close>Entendido</button></div>
+    </div>
+  </dialog>
+
+  <script defer src="../demo.js?v=20261212b"></script>
+</body>
+</html>

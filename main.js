@@ -22,6 +22,20 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
 
+  /* ---------- Menú en celular ---------- */
+  function initBurger() {
+    const nav = $("[data-nav]");
+    const btn = $("[data-burger]");
+    if (!nav || !btn) return;
+    const close = () => { nav.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); };
+    btn.addEventListener("click", () => {
+      const open = nav.classList.toggle("is-open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    $$(".mobile-menu a", nav).forEach((a) => a.addEventListener("click", close));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  }
+
   /* ---------- Hero: gradiente que sigue al mouse ---------- */
   function initMouseGradient() {
     const el = $("[data-mouse-gradient]");
@@ -165,6 +179,7 @@
 
   function boot() {
     safe(initNav, "initNav");
+    safe(initBurger, "initBurger");
     safe(initMouseGradient, "initMouseGradient");
     safe(initReveals, "initReveals");
     safe(initInvert, "initInvert");

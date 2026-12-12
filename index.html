@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 
-  <link rel="stylesheet" href="styles.css?v=20261212">
+  <link rel="stylesheet" href="styles.css?v=20261212b">
 
   <script type="application/ld+json">
   {
@@ -48,7 +48,17 @@
       <a href="#planes">Planes</a>
       <a href="#proceso">Proceso</a>
     </nav>
-    <a class="btn btn-small" href="https://wa.me/5493584250898?text=Hola%20Ignacio%2C%20quiero%20consultar%20por%20una%20web" target="_blank" rel="noopener">Escribime</a>
+    <div class="nav-right">
+      <a class="btn btn-small" href="https://wa.me/5493584250898?text=Hola%20Ignacio%2C%20quiero%20consultar%20por%20una%20web" target="_blank" rel="noopener">Escribime</a>
+      <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil" data-burger><span></span></button>
+    </div>
+    <nav class="mobile-menu" id="menu-movil" aria-label="Menú">
+      <a href="#conceptos">Trabajos</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#planes">Planes</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
   </header>
 
   <main id="contenido">
@@ -58,26 +68,41 @@
       <div class="hero-gradient" data-mouse-gradient aria-hidden="true"></div>
       <div class="hero-grain" aria-hidden="true"></div>
       <div class="container hero-inner">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Río Cuarto, Córdoba · Webs para pymes</p>
-        <h1 class="hero-title">
-          Webs que <em>trabajan</em><br>
-          para tu negocio.
-        </h1>
-        <p class="hero-lead">Diseño webs profesionales, rápidas y pensadas para el celular, hechas para que tus clientes te encuentren en Google y te escriban por WhatsApp.</p>
-        <div class="hero-actions">
-          <a class="btn btn-accent" href="#planes">Ver planes y precios</a>
-          <a class="btn btn-ghost" href="https://wa.me/5493584250898?text=Hola%20Ignacio%2C%20quiero%20consultar%20por%20una%20web" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Río Cuarto, Córdoba · Webs para pymes</p>
+          <h1 class="hero-title">
+            <span class="w"><span>Webs</span></span> <span class="w"><span>que</span></span><br>
+            <span class="w"><span><em>trabajan</em></span></span><br>
+            <span class="w"><span>para</span></span> <span class="w"><span>tu</span></span> <span class="w"><span>negocio.</span></span>
+          </h1>
+          <p class="hero-lead">Webs profesionales para pymes, listas en 5 a 10 días hábiles: rápidas en el celular, preparadas para aparecer en Google y con turnos o presupuestos que te llegan por WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="#conceptos">Ver demos reales</a>
+            <a class="btn btn-ghost" href="#planes">Planes y precios</a>
+          </div>
+          <ul class="hero-meta" aria-label="En pocas palabras">
+            <li><strong>5 a 10</strong> días hábiles de entrega</li>
+            <li><strong>30&nbsp;%</strong> para empezar</li>
+            <li><strong>Tu dominio</strong> a tu nombre</li>
+          </ul>
         </div>
-        <ul class="hero-meta" aria-label="En pocas palabras">
-          <li><strong>5 a 10</strong> días hábiles de entrega</li>
-          <li><strong>30&nbsp;%</strong> para empezar</li>
-          <li><strong>Tu dominio</strong> a tu nombre</li>
-        </ul>
+        <div class="hero-phones" aria-hidden="true">
+          <div class="phone phone-back"><img src="assets/img/demo-estetica-movil.webp" alt="" width="390" height="844" fetchpriority="high"></div>
+          <div class="phone phone-front"><img src="assets/img/demo-dental-movil.webp" alt="" width="390" height="844" fetchpriority="high"></div>
+          <div class="hero-pill"><span class="dot" aria-hidden="true"></span> Turno pedido por WhatsApp</div>
+        </div>
       </div>
       <a class="hero-scroll" href="#manifiesto" aria-label="Seguir bajando">
         <span></span>
       </a>
     </section>
+
+    <div class="marquee" aria-label="Rubros para los que diseño">
+      <div class="marquee-track">
+        <span>Odontología</span><span>Estética</span><span>Energía solar</span><span>Kinesiología</span><span>Aberturas</span><span>Piletas</span><span>Inmobiliarias</span><span>Talleres</span>
+        <span aria-hidden="true">Odontología</span><span aria-hidden="true">Estética</span><span aria-hidden="true">Energía solar</span><span aria-hidden="true">Kinesiología</span><span aria-hidden="true">Aberturas</span><span aria-hidden="true">Piletas</span><span aria-hidden="true">Inmobiliarias</span><span aria-hidden="true">Talleres</span>
+      </div>
+    </div>
 
     <!-- ============ MANIFIESTO ============ -->
     <section class="manifesto" id="manifiesto">
@@ -93,9 +118,9 @@
     <section class="work" id="conceptos">
       <div class="container">
         <div class="section-head">
-          <p class="label">02 — Conceptos de diseño</p>
-          <h2 class="huge" data-invert>Así se ven<br>las webs que hago.</h2>
-          <p class="section-note">Diseños de muestra por rubro, para que veas el nivel antes de contratar. Son conceptos, no clientes reales.</p>
+          <p class="label">02 — Demos por rubro</p>
+          <h2 class="huge" data-invert>Tres webs que<br>podés recorrer.</h2>
+          <p class="section-note">Webs de demostración completas para negocios ficticios: abrilas, tocá los botones y probá los formularios. Mirala desde el celular, como la vería tu cliente.</p>
         </div>
 
         <ol class="work-list" data-accordion>
@@ -108,17 +133,11 @@
             </button>
             <div class="work-body" id="w1">
               <div class="work-body-inner">
-                <div class="mock mock-dental" aria-hidden="true">
+                <a class="shot" href="demos/dental/" aria-label="Abrir la demo de clínica dental">
                   <div class="mock-bar"><i></i><i></i><i></i><span>clinicasonrie.com.ar</span></div>
-                  <div class="mock-page">
-                    <div class="mock-nav"><b></b><span></span><span></span><span></span><em>Pedir turno</em></div>
-                    <div class="mock-hero">
-                      <div class="mock-copy"><small>Odontología integral</small><strong>Tu sonrisa, en buenas manos.</strong><em>Reservar turno</em></div>
-                      <div class="mock-visual"></div>
-                    </div>
-                    <div class="mock-cards"><span>Implantes</span><span>Ortodoncia</span><span>Limpieza</span></div>
-                  </div>
-                </div>
+                  <img src="assets/img/demo-dental.webp" alt="Captura de la demo de clínica dental" width="1200" height="750" loading="lazy" decoding="async">
+                  <span class="shot-cta">Abrir demo →</span>
+                </a>
                 <div class="work-info">
                   <p>Una web para que el paciente encuentre el tratamiento que busca, vea las obras sociales y pida turno sin llamar.</p>
                   <ul>
@@ -126,7 +145,7 @@
                     <li>Página por tratamiento para aparecer en más búsquedas</li>
                     <li>Obras sociales, horarios y mapa a la vista</li>
                   </ul>
-                  <span class="chip">Concepto · Plan Profesional</span>
+                  <div class="work-actions"><a class="btn btn-small" href="demos/dental/">Ver demo completa</a><span class="chip">Demo · Plan Profesional</span></div>
                 </div>
               </div>
             </div>
@@ -141,17 +160,11 @@
             </button>
             <div class="work-body" id="w2">
               <div class="work-body-inner">
-                <div class="mock mock-beauty" aria-hidden="true">
+                <a class="shot" href="demos/estetica/" aria-label="Abrir la demo de centro de estética">
                   <div class="mock-bar"><i></i><i></i><i></i><span>esteticaluma.com.ar</span></div>
-                  <div class="mock-page">
-                    <div class="mock-nav"><b></b><span></span><span></span><span></span><em>Reservar</em></div>
-                    <div class="mock-hero">
-                      <div class="mock-copy"><small>Estética facial y corporal</small><strong>Un momento para vos.</strong><em>Ver servicios</em></div>
-                      <div class="mock-visual"></div>
-                    </div>
-                    <div class="mock-cards"><span>Faciales</span><span>Masajes</span><span>Depilación</span></div>
-                  </div>
-                </div>
+                  <img src="assets/img/demo-estetica.webp" alt="Captura de la demo de centro de estética" width="1200" height="750" loading="lazy" decoding="async">
+                  <span class="shot-cta">Abrir demo →</span>
+                </a>
                 <div class="work-info">
                   <p>Una web que se ve tan cuidada como el centro: servicios con precio desde, galería y reserva directa.</p>
                   <ul>
@@ -159,7 +172,7 @@
                     <li>Reserva por WhatsApp con el servicio ya elegido</li>
                     <li>QR en el mostrador para sumar reseñas en Google</li>
                   </ul>
-                  <span class="chip">Concepto · Plan Profesional</span>
+                  <div class="work-actions"><a class="btn btn-small" href="demos/estetica/">Ver demo completa</a><span class="chip">Demo · Plan Profesional</span></div>
                 </div>
               </div>
             </div>
@@ -174,17 +187,11 @@
             </button>
             <div class="work-body" id="w3">
               <div class="work-body-inner">
-                <div class="mock mock-solar" aria-hidden="true">
+                <a class="shot" href="demos/solar/" aria-label="Abrir la demo de energía solar">
                   <div class="mock-bar"><i></i><i></i><i></i><span>solarsur.com.ar</span></div>
-                  <div class="mock-page">
-                    <div class="mock-nav"><b></b><span></span><span></span><span></span><em>Presupuesto</em></div>
-                    <div class="mock-hero">
-                      <div class="mock-copy"><small>Paneles solares</small><strong>Generá tu propia energía.</strong><em>Calcular ahorro</em></div>
-                      <div class="mock-calc"><span></span><span></span><b></b></div>
-                    </div>
-                    <div class="mock-cards"><span>Hogares</span><span>Comercios</span><span>Campo</span></div>
-                  </div>
-                </div>
+                  <img src="assets/img/demo-solar.webp" alt="Captura de la demo de energía solar" width="1200" height="750" loading="lazy" decoding="async">
+                  <span class="shot-cta">Abrir demo →</span>
+                </a>
                 <div class="work-info">
                   <p>Una web que convierte visitas en pedidos de presupuesto, con una calculadora que estima el ahorro del cliente.</p>
                   <ul>
@@ -192,12 +199,36 @@
                     <li>Galería de instalaciones por tipo de cliente</li>
                     <li>Pedido de presupuesto con los datos que el instalador necesita</li>
                   </ul>
-                  <span class="chip">Concepto · Plan Premium</span>
+                  <div class="work-actions"><a class="btn btn-small" href="demos/solar/">Ver demo completa</a><span class="chip">Demo · Plan Premium</span></div>
                 </div>
               </div>
             </div>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ============ CTA PROPUESTA ============ -->
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <p class="cta-text">¿Querés ver cómo quedaría <em>la tuya</em>? Te armo una propuesta de diseño para tu negocio, sin cargo y sin compromiso.</p>
+        <a class="btn btn-accent" href="https://wa.me/5493584250898?text=Hola%20Ignacio%2C%20quiero%20una%20propuesta%20de%20web%20para%20mi%20negocio" target="_blank" rel="noopener">Pedir mi propuesta</a>
+      </div>
+    </section>
+
+    <!-- ============ INCLUYE ============ -->
+    <section class="includes" aria-labelledby="incluye-titulo">
+      <div class="container">
+        <p class="label">Todas las webs incluyen</p>
+        <h2 id="incluye-titulo" class="sr-only">Qué incluyen todas las webs</h2>
+        <ul class="includes-grid">
+          <li class="reveal"><b>Diseño a medida</b><span>Nada de plantillas genéricas: tu marca, tus colores, tu rubro.</span></li>
+          <li class="reveal"><b>Pensada para el celular</b><span>Rápida y cómoda donde la mayoría de tus clientes te busca.</span></li>
+          <li class="reveal"><b>WhatsApp a un toque</b><span>Botón visible en toda la web para que te escriban sin vueltas.</span></li>
+          <li class="reveal"><b>Google Business</b><span>Tu ficha de Google Maps ordenada y conectada a tu web.</span></li>
+          <li class="reveal"><b>Dominio a tu nombre</b><span>La dirección de tu web es tuya, no mía.</span></li>
+          <li class="reveal"><b>Acompañamiento</b><span>Te muestro cómo pedir cambios y te mando un reporte por mes.</span></li>
+        </ul>
       </div>
     </section>
 
@@ -414,7 +445,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
   </a>
 
-  <script defer src="lib/manifest.js?v=20261212"></script>
-  <script defer src="main.js?v=20261212"></script>
+  <script defer src="lib/manifest.js?v=20261212b"></script>
+  <script defer src="main.js?v=20261212b"></script>
 </body>
 </html>
