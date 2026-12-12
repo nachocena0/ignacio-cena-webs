@@ -81,15 +81,95 @@
     setTimeout(() => items.forEach(show), 6000);
   }
 
-  /* ---------- Títulos grandes que se invierten al pasar (también en pantalla táctil) ---------- */
-  function initInvert() {
-    if (fineHover) return; // en escritorio lo hace el :hover de CSS
-    const heads = $$("[data-invert]");
-    if (!heads.length || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => en.target.classList.toggle("is-inverted", en.isIntersecting));
-    }, { rootMargin: "-45% 0px -45% 0px", threshold: 0 });
-    heads.forEach((h) => io.observe(h));
+  /* ---------- Títulos: brillo que los recorre al aparecer y al pasar el mouse ---------- */
+  function initHeadings() {
+    const heads = $$(".huge");
+    if (!heads.length) return;
+    const light = (el) => { el.classList.remove("is-lit"); void el.offsetWidth; el.classList.add("is-lit"); };
+    if (!reduced && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) { setTimeout(() => light(en.target), 350); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.6 });
+      heads.forEach((h) => io.observe(h));
+    }
+    if (fineHover && !reduced) {
+      heads.forEach((h) => {
+        let last = 0;
+        h.addEventListener("mouseover", (e) => {
+          if (e.relatedTarget && h.contains(e.relatedTarget)) return;
+          const now = Date.now();
+          if (now - last < 1200) return;
+          last = now;
+          light(h);
+        });
+      });
+    }
+  }
+
+  /* ---------- Puntero propio: punto + anillo (solo con mouse) ---------- */
+  function initCursor() {
+    if (!fineHover) return;
+    const root = document.documentElement;
+    const dot = document.createElement("div");
+    const ring = document.createElement("div");
+    dot.className = "cursor-dot"; ring.className = "cursor-ring";
+    dot.setAttribute("aria-hidden", "true"); ring.setAttribute("aria-hidden", "true");
+    ring.innerHTML = "<span>Ver demo</span>";
+    document.body.append(dot, ring);
+    root.classList.add("has-cursor");
+    let mx = -100, my = -100, rx = -100, ry = -100, raf = 0, shown = false;
+    const HOVER = "a, button, summary, label, [role='button'], input[type='range'], .work-head";
+    const TEXT = "input:not([type='range']):not([type='radio']), textarea, select";
+    function loop() {
+      rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18;
+      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
+      ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
+      raf = (Math.abs(mx - rx) > 0.1 || Math.abs(my - ry) > 0.1) ? requestAnimationFrame(loop) : 0;
+    }
+    document.addEventListener("mousemove", (e) => {
+      mx = e.clientX; my = e.clientY;
+      if (!shown) { shown = true; rx = mx; ry = my; root.classList.add("cursor-on"); }
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    document.addEventListener("mouseover", (e) => {
+      const t = e.target;
+      root.classList.toggle("cursor-view", !!t.closest(".shot"));
+      root.classList.toggle("cursor-text", !!t.closest(TEXT));
+      root.classList.toggle("cursor-hover", !t.closest(".shot") && !!t.closest(HOVER));
+    });
+    document.addEventListener("mouseleave", () => root.classList.remove("cursor-on"));
+    document.addEventListener("mouseenter", () => { if (shown) root.classList.add("cursor-on"); });
+    document.addEventListener("mousedown", () => root.classList.add("cursor-down"));
+    document.addEventListener("mouseup", () => root.classList.remove("cursor-down"));
+  }
+
+  /* ---------- Botones magnéticos (se acercan un poco al mouse) ---------- */
+  function initMagnetic() {
+    if (!fineHover || reduced) return;
+    $$(".btn-accent, .btn-ghost, .btn-small, .wa-float").forEach((b) => {
+      b.addEventListener("mousemove", (e) => {
+        const r = b.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.18;
+        const y = (e.clientY - r.top - r.height / 2) * 0.28;
+        b.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+      });
+      b.addEventListener("mouseleave", () => { b.style.transform = ""; });
+    });
+  }
+
+  /* ---------- Tarjetas con luz que sigue al mouse ---------- */
+  function initSpotlight() {
+    if (!fineHover) return;
+    $$(".plan, .includes-grid li, .calc-card, .monthly, .demo-tips, .trust .step").forEach((c) => {
+      c.setAttribute("data-spot", "");
+      c.addEventListener("mousemove", (e) => {
+        const r = c.getBoundingClientRect();
+        c.style.setProperty("--sx", (e.clientX - r.left) + "px");
+        c.style.setProperty("--sy", (e.clientY - r.top) + "px");
+      });
+    });
   }
 
   /* ---------- Acordeón de conceptos ---------- */
@@ -292,7 +372,10 @@
     safe(initBurger, "initBurger");
     safe(initMouseGradient, "initMouseGradient");
     safe(initReveals, "initReveals");
-    safe(initInvert, "initInvert");
+    safe(initHeadings, "initHeadings");
+    safe(initCursor, "initCursor");
+    safe(initMagnetic, "initMagnetic");
+    safe(initSpotlight, "initSpotlight");
     safe(initAccordion, "initAccordion");
     if (!reduced) safe(initCountUp, "initCountUp");
     safe(initCalc, "initCalc");

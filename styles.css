@@ -84,12 +84,16 @@ em { font-family: var(--serif); font-style: italic; font-weight: 400; }
   font-family: var(--serif);
   font-size: clamp(2.6rem, 7vw, 5.6rem);
   display: inline-block;
-  padding: .05em .12em;
-  margin-left: -.12em;
-  border-radius: 12px;
-  transition: background .5s var(--ease-out), color .5s var(--ease-out);
+  /* Brillo naranja que recorre el título (al aparecer y al pasar el mouse) */
+  background-image: linear-gradient(100deg, var(--ink) 0%, var(--ink) 40%, #ffb27a 47%, var(--accent) 50%, #ffb27a 53%, var(--ink) 60%, var(--ink) 100%);
+  background-size: 320% 100%;
+  background-position: 0% 0;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: var(--ink);
+  padding-bottom: .06em;
 }
-.huge.is-inverted, .huge:hover { background: var(--ink); color: var(--bg); }
+.huge.is-lit { animation: title-sweep 1.5s cubic-bezier(.45,.05,.25,1) both; }
+@keyframes title-sweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 
 /* =============================================================
    5. Components
@@ -877,3 +881,116 @@ html:not(.js) .story-screen[data-step="0"] { opacity: 1; }
   .ambient { transition: none; }
 }
 .mobile-menu { background: #121212; }
+
+
+/* =============================================================
+   13. Hovers y puntero propio (v5)
+   ============================================================= */
+/* ---- Puntero: punto naranja + anillo que lo sigue (solo con mouse) ---- */
+.has-cursor, .has-cursor a, .has-cursor button, .has-cursor label, .has-cursor summary, .has-cursor [role="button"] { cursor: none; }
+.has-cursor input, .has-cursor textarea, .has-cursor select { cursor: auto; }
+.has-cursor input[type="range"], .has-cursor input[type="radio"] { cursor: none; }
+.cursor-dot, .cursor-ring {
+  position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
+  opacity: 0; transition: opacity .3s;
+  will-change: transform;
+}
+.cursor-on .cursor-dot, .cursor-on .cursor-ring { opacity: 1; }
+.cursor-dot { width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); transition: opacity .3s, width .3s var(--ease-out), height .3s var(--ease-out), margin .3s var(--ease-out); }
+.cursor-ring {
+  width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%;
+  border: 1.5px solid rgba(249,250,251,.45);
+  display: grid; place-items: center;
+  transition: opacity .3s, width .45s var(--ease-out), height .45s var(--ease-out), margin .45s var(--ease-out), background .35s, border-color .35s;
+}
+.cursor-ring span { font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .02em; color: var(--accent-ink); opacity: 0; transform: scale(.6); transition: opacity .25s, transform .35s var(--ease-out); white-space: nowrap; }
+.cursor-hover .cursor-ring { width: 58px; height: 58px; margin: -29px 0 0 -29px; border-color: var(--accent); background: rgba(255,106,26,.12); }
+.cursor-hover .cursor-dot { width: 4px; height: 4px; margin: -2px 0 0 -2px; }
+.cursor-view .cursor-ring { width: 92px; height: 92px; margin: -46px 0 0 -46px; border-color: var(--accent); background: var(--accent); }
+.cursor-view .cursor-ring span { opacity: 1; transform: none; }
+.cursor-view .cursor-dot { opacity: 0; }
+.cursor-text .cursor-dot, .cursor-text .cursor-ring { opacity: 0; }
+.cursor-down .cursor-ring { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+
+/* ---- Botones ---- */
+.btn { position: relative; overflow: hidden; isolation: isolate; transition: transform .45s var(--ease-out), background .3s, color .3s, border-color .3s, box-shadow .45s var(--ease-out); }
+.btn::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%);
+  transform: translateX(-120%); transition: transform .8s var(--ease-out);
+}
+.btn:hover::after { transform: translateX(120%); }
+.btn-accent:hover { background: var(--accent); box-shadow: 0 14px 34px -12px rgba(255,106,26,.75); }
+.btn-ghost:hover { background: rgba(255,255,255,.07); color: var(--ink); border-color: rgba(249,250,251,.6); }
+.btn-small:hover { background: var(--accent); color: var(--accent-ink); }
+.btn .arrow { display: inline-block; transition: transform .4s var(--ease-out); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* ---- Menú ---- */
+.nav-links a:not(.is-active):hover { background: rgba(255,255,255,.08); color: var(--ink); }
+.nav-brand .nav-mark { transition: transform .5s var(--ease-out), background .3s, color .3s; }
+.nav-brand:hover .nav-mark { transform: rotate(-8deg) scale(1.06); background: var(--accent); color: var(--accent-ink); }
+
+/* ---- Tarjetas con luz que sigue al mouse ---- */
+[data-spot] { position: relative; }
+[data-spot]::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+  background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgba(255,106,26,.10), transparent 45%);
+  opacity: 0; transition: opacity .4s;
+}
+[data-spot]::after {
+  content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; z-index: 0; padding: 1px;
+  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), rgba(255,106,26,.65), transparent 50%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .4s;
+}
+[data-spot]:hover::before, [data-spot]:hover::after { opacity: 1; }
+[data-spot] > *:not(.plan-badge) { position: relative; z-index: 1; }
+.plan-badge { z-index: 2; }
+.includes-grid li { transition: background .4s; }
+.includes-grid li:hover { background: #101010; }
+.includes-grid li:hover b::before { box-shadow: 0 0 0 5px rgba(255,106,26,.18); }
+.includes-grid b::before { transition: box-shadow .4s; }
+.step { border-radius: 14px; transition: transform .5s var(--ease-out); }
+.trust .step { padding: 2rem 1.2rem; margin: 0 -1.2rem; }
+.trust .step:hover { transform: translateY(-4px); }
+
+/* ---- Filas de demos ---- */
+.work-head { transition: padding .6s var(--ease-out); }
+.work-name { transition: color .4s, transform .6s var(--ease-out); }
+.work-head:hover .work-name { color: var(--accent); }
+.work-tag { transition: color .4s, transform .6s var(--ease-out); }
+.work-head:hover .work-tag { color: var(--ink); transform: translateX(-6px); }
+.work-plus { transition: transform .6s var(--ease-out); }
+.work-head:hover .work-plus { transform: rotate(90deg); }
+.work-row { position: relative; }
+.work-row::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--accent); transition: width .8s var(--ease-out); }
+.work-row:hover::after, .work-row.is-open::after { width: 100%; }
+
+/* ---- Preguntas ---- */
+.faq details { transition: background .4s; border-radius: 10px; }
+.faq summary { transition: color .3s, padding .5s var(--ease-out); }
+.faq summary:hover { padding-left: .6rem; }
+
+/* ---- Enlaces de texto ---- */
+.trust-link, .demo-tips + p a { background: linear-gradient(var(--accent), var(--accent)) 0 100% / 0 1.5px no-repeat; transition: background-size .5s var(--ease-out); padding-bottom: 2px; }
+.trust-link:hover { background-size: 100% 1.5px; text-decoration: none; }
+
+/* ---- Capturas de demos ---- */
+.shot { transition: transform .8s var(--ease-out), box-shadow .6s; }
+.shot:hover { box-shadow: 0 40px 90px -30px rgba(255,106,26,.35), 0 0 0 1px rgba(255,106,26,.35); }
+.has-cursor .shot-cta { display: none; }
+
+/* ---- Marquesina: se frena al pasar el mouse ---- */
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee span { transition: color .3s; }
+.marquee span:hover { color: var(--accent); }
+
+/* ---- Botón flotante de WhatsApp ---- */
+.wa-float::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; animation: wa-ping 2.8s var(--ease-out) infinite; }
+@keyframes wa-ping { 0% { transform: scale(1); opacity: .7; } 80%, 100% { transform: scale(1.6); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .huge.is-lit { animation: none; }
+  .wa-float::before { animation: none; }
+}
