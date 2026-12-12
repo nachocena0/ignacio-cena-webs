@@ -139,7 +139,11 @@
     nums.forEach((n) => io.observe(n));
   }
 
-  /* ---------- Calculadora ---------- */
+  /* ---------- Calculadora ----------
+     ingreso extra = ganancia por cliente × clientes nuevos por mes
+     neto mensual  = ingreso extra − mensual del plan
+     recupero      = inversión inicial ÷ neto mensual (redondeado hacia arriba)
+     Si el neto no es positivo, no hay recupero y se avisa. */
   function initCalc() {
     const form = $("[data-calc]");
     if (!form || !data.plans) return;
@@ -147,12 +151,13 @@
     const clientes = form.elements.clientes;
     const out = form.elements.clientesOut;
     const extraEl = $("[data-out='extra']", form);
+    const netoEl = $("[data-out='neto']", form);
     const mesesEl = $("[data-out='meses']", form);
     const detalleEl = $("[data-out='detalle']", form);
 
     function update() {
       const v = Math.max(0, parseFloat(valor.value) || 0);
-      const c = parseInt(clientes.value, 10) || 0;
+      const c = Math.min(20, Math.max(1, parseInt(clientes.value, 10) || 1));
       const checked = form.querySelector("input[name='plan']:checked");
       const plan = data.plans[checked ? checked.value : "profesional"];
       const extra = v * c;
@@ -161,20 +166,41 @@
       if (out) out.value = String(c);
       clientes.style.setProperty("--fill", ((c - 1) / 19 * 100).toFixed(1) + "%");
       extraEl.textContent = money(extra);
+      netoEl.textContent = (neto < 0 ? "−" : "") + money(Math.abs(neto));
 
+      const base = "Plan " + plan.name + ": " + money(plan.price) + " de inversión inicial y " + money(plan.monthly) + " por mes.";
       if (neto <= 0) {
         mesesEl.textContent = "—";
-        detalleEl.textContent = "Con estos números el ingreso extra no cubre el mensual. Probá con otro valor o con otro plan.";
+        detalleEl.textContent = base + " Con estos números el ingreso extra no cubre el mensual, así que la inversión no se recupera. Probá con otros valores.";
         return;
       }
-      const meses = Math.max(1, Math.ceil(plan.price / neto));
+      const meses = Math.ceil(plan.price / neto);
       mesesEl.textContent = meses === 1 ? "1 mes" : meses + " meses";
-      detalleEl.textContent = "Cuenta el precio del plan " + plan.name + " (" + money(plan.price) + ") y su mensual (" + money(plan.monthly) + ").";
+      detalleEl.textContent = base + " Recupero = inversión inicial ÷ (ingreso extra − mensual).";
     }
 
     form.addEventListener("input", update);
     form.addEventListener("change", update);
     update();
+  }
+
+  /* ---------- Formulario de contacto: arma el mensaje y abre WhatsApp ---------- */
+  function initContactForm() {
+    const form = $("[data-contact]");
+    if (!form || !data.contact) return;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = (n) => ((form.elements[n] && form.elements[n].value) || "").trim();
+      const nec = form.querySelector("input[name='necesidad']:checked");
+      const lines = [data.contact.waMessage];
+      if (val("nombre")) lines.push("Nombre: " + val("nombre"));
+      if (val("rubro")) lines.push("Rubro: " + val("rubro"));
+      if (nec) lines.push("Necesito: " + nec.value);
+      if (val("whatsapp")) lines.push("Mi WhatsApp: " + val("whatsapp"));
+      const url = "https://wa.me/" + data.contact.whatsapp + "?text=" + encodeURIComponent(lines.join("\n"));
+      const win = window.open(url, "_blank", "noopener");
+      if (!win) window.location.href = url;
+    });
   }
 
   function boot() {
@@ -186,6 +212,7 @@
     safe(initAccordion, "initAccordion");
     if (!reduced) safe(initCountUp, "initCountUp");
     safe(initCalc, "initCalc");
+    safe(initContactForm, "initContactForm");
     document.documentElement.classList.add("is-ready");
   }
 

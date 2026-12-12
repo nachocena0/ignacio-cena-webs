@@ -39,11 +39,11 @@ h1, h2, h3 { text-wrap: balance; line-height: 1.08; }
 .d-mobile { display: none; padding: .5rem 0 1.2rem; }
 .d-nav.is-open .d-mobile { display: grid; gap: .2rem; }
 .d-mobile a { padding: .8rem 0; font-size: 1.1rem; border-bottom: 1px solid var(--line); }
-.d-cta-desk { display: none; }
+.d-nav .d-cta-desk { display: none; }
 @media (min-width: 960px) {
   .d-links { display: flex; }
   .d-burger, .d-mobile { display: none !important; }
-  .d-cta-desk { display: inline-flex; }
+  .d-nav .d-cta-desk { display: inline-flex; }
 }
 
 /* ---------- Revelado al hacer scroll ---------- */
