@@ -203,6 +203,90 @@
     });
   }
 
+  /* ---------- Secciones que aparecen al entrar en pantalla ---------- */
+  function initScenes() {
+    const secs = $$("main > section").filter((s) => !s.classList.contains("hero") && !s.classList.contains("story"));
+    if (!secs.length) return;
+    secs.forEach((s) => {
+      s.classList.add("scene");
+      const c = $(".container", s);
+      if (c) Array.from(c.children).forEach((el, i) => el.style.setProperty("--i", String(Math.min(i, 6))));
+    });
+    if (!("IntersectionObserver" in window)) { secs.forEach((s) => s.classList.add("in-view")); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("in-view"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -15% 0px" });
+    secs.forEach((s) => io.observe(s));
+  }
+
+  /* ---------- Brillo de fondo según la sección + menú con sección activa ---------- */
+  const GLOW = { orange: "rgba(255,106,26,.16)", blue: "rgba(55,129,250,.16)", green: "rgba(37,211,102,.14)", none: "rgba(255,106,26,0)" };
+  let storyColor = null;
+  function setGlow(name) {
+    const amb = $(".ambient");
+    if (amb) amb.style.setProperty("--glow", GLOW[name] || GLOW.none);
+  }
+  function initSpyAndGlow() {
+    const secs = $$("main > section");
+    const links = $$(".nav-links a, .mobile-menu a");
+    function onScroll() {
+      const mid = window.innerHeight * 0.45;
+      let current = null;
+      for (const s of secs) {
+        const r = s.getBoundingClientRect();
+        if (r.top <= mid && r.bottom > mid) { current = s; break; }
+      }
+      if (!current) return;
+      if (current.classList.contains("story")) {
+        setGlow(storyColor || "orange");
+      } else {
+        setGlow(current.getAttribute("data-glow") || "none");
+      }
+      const id = current.id;
+      links.forEach((a) => a.classList.toggle("is-active", !!id && a.getAttribute("href") === "#" + id));
+    }
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; onScroll(); });
+    }, { passive: true });
+    onScroll();
+    window.__onScrollSpy = onScroll;
+  }
+
+  /* ---------- Escena fija: cambia pantalla, número y texto al bajar ---------- */
+  function initStory() {
+    const story = $(".story");
+    if (!story) return;
+    const n = parseInt(story.getAttribute("data-steps"), 10) || 4;
+    story.style.setProperty("--n", String(n));
+    const parts = $$("[data-step]", story);
+    let active = -1;
+    function update() {
+      const r = story.getBoundingClientRect();
+      const total = story.offsetHeight - window.innerHeight;
+      const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      const step = Math.min(n - 1, Math.floor(p * n));
+      if (step === active) return;
+      active = step;
+      parts.forEach((el) => el.classList.toggle("is-active", el.getAttribute("data-step") === String(step)));
+      const num = $(".story-num[data-step='" + step + "']", story);
+      storyColor = num ? num.getAttribute("data-color") : "orange";
+      if (window.__onScrollSpy) window.__onScrollSpy();
+    }
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; update(); });
+    }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
   function boot() {
     safe(initNav, "initNav");
     safe(initBurger, "initBurger");
@@ -213,6 +297,9 @@
     if (!reduced) safe(initCountUp, "initCountUp");
     safe(initCalc, "initCalc");
     safe(initContactForm, "initContactForm");
+    safe(initStory, "initStory");
+    safe(initScenes, "initScenes");
+    safe(initSpyAndGlow, "initSpyAndGlow");
     document.documentElement.classList.add("is-ready");
   }
 
