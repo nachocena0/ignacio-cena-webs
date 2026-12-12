@@ -2,149 +2,271 @@
 <html lang="es-AR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Luma Estética · Demo de web para centro de estética · Ignacio Cena Webs</title>
-  <meta name="description" content="Web de demostración para un centro de estética, hecha por Ignacio Cena Webs. Negocio ficticio.">
+  <meta name="description" content="Web de demostración para un centro de estética: tratamientos faciales y corporales con precios de ejemplo, experiencia, tarjetas de regalo y reservas por WhatsApp. Diseñada por Ignacio Cena Webs. Negocio ficticio.">
   <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f5efe8">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&family=Inter:wght@400;600&display=swap">
-  <link rel="stylesheet" href="../demo-base.css?v=20261212b">
-  <link rel="stylesheet" href="style.css?v=20261212b">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Geist:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../demo-base.css?v=20261212q">
+  <link rel="stylesheet" href="style.css?v=20261212q">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <div class="demo-bar">
-    <span><strong>Web de demostración.</strong> Luma Estética es un negocio ficticio.</span>
-    <a href="../../#conceptos">Hecha por Ignacio Cena Webs</a>
+  <div class="demo-bar" role="note">
+    <span class="demo-bar-msg"><span><strong>Web de demostración.</strong> Luma Estética es un negocio ficticio.</span></span>
+    <span class="demo-bar-links">
+      <a href="../../#demos" target="_top">← Volver al portfolio</a>
+      <a class="demo-bar-cta demo-bar-hide-sm" href="https://wa.me/5493584250898?text=Hola%20Ignacio%2C%20estuve%20viendo%20tu%20web%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20para%20desarrollar%20una%20p%C3%A1gina%20para%20mi%20negocio.%20Me%20interesa%20una%20web%20como%20la%20demo%20de%20centro%20de%20est%C3%A9tica." target="_blank" rel="noopener">Quiero una web así</a>
+    </span>
   </div>
 
   <header class="d-nav">
     <div class="container d-nav-inner">
       <a class="logo" href="#inicio" aria-label="Luma Estética, inicio">luma<i>·</i>estética</a>
       <nav class="d-links" aria-label="Principal">
-        <a href="#servicios">Servicios</a>
+        <a href="#tratamientos">Tratamientos</a>
         <a href="#experiencia">Experiencia</a>
         <a href="#regalo">Regalá Luma</a>
         <a href="#preguntas">Preguntas</a>
       </nav>
-      <a class="btn btn-dark d-cta-desk" href="#reservar">Reservar</a>
-      <button class="d-burger" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+      <a class="btn btn-dark btn-sm d-cta-desk" href="#reservar">Reservar turno</a>
+      <button class="d-burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-luma"><span></span><span></span></button>
     </div>
-    <nav class="container d-mobile" aria-label="Menú">
-      <a href="#servicios">Servicios</a>
-      <a href="#experiencia">Experiencia</a>
-      <a href="#regalo">Regalá Luma</a>
-      <a href="#preguntas">Preguntas</a>
-      <a href="#reservar">Reservar</a>
-    </nav>
+    <div class="d-mobile" id="menu-luma">
+      <div><nav class="container d-mobile-inner" aria-label="Menú">
+        <a href="#tratamientos">Tratamientos</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#regalo">Regalá Luma</a>
+        <a href="#preguntas">Preguntas</a>
+        <a class="btn btn-dark d-mobile-cta" href="#reservar">Reservar turno</a>
+      </nav></div>
+    </div>
   </header>
 
   <main>
+    <!-- HERO -->
     <section class="hero" id="inicio">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="kicker">Estética facial y corporal · Río Cuarto</p>
-          <h1>Un momento<br><em>para vos.</em></h1>
-          <p class="lead">Tratamientos faciales, masajes y depilación en un espacio tranquilo, con profesionales que te escuchan antes de empezar.</p>
-          <div class="hero-actions">
+          <p class="kicker rv">Estética facial y corporal · Río Cuarto</p>
+          <h1 class="rv">Un momento <em>para vos.</em></h1>
+          <p class="lead rv">Tratamientos faciales, corporales y depilación en un espacio sereno, con profesionales que te escuchan antes de empezar y cuidan cada detalle.</p>
+          <div class="hero-actions rv">
             <a class="btn btn-dark" href="#reservar">Reservar turno</a>
-            <a class="btn btn-line" href="#servicios">Ver servicios y precios</a>
+            <a class="btn btn-line" href="#tratamientos">Ver tratamientos y precios</a>
+          </div>
+          <div class="hero-info rv">
+            <span>Martes a sábado</span>
+            <span class="open-now" data-hours='{"0":null,"1":null,"2":[10,20],"3":[10,20],"4":[10,20],"5":[10,20],"6":[10,14]}'>Horarios de atención</span>
           </div>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="arch a1"></div>
-          <div class="arch a2"></div>
-          <svg class="leaf" viewBox="0 0 120 200"><path d="M60 196C58 140 20 120 20 70 20 34 44 8 60 4c16 4 40 30 40 66 0 50-38 70-40 126z" fill="none" stroke="#c46a6a" stroke-width="1.5"/><path d="M60 196V20M60 70l-22-18M60 100l26-22M60 130l-24-18" fill="none" stroke="#c46a6a" stroke-width="1.2"/></svg>
-          <div class="hero-badge"><span>Turnos</span><b>Mar a sáb</b></div>
+
+        <div class="hero-art rv" aria-hidden="true">
+          <div class="arch arch-main">
+            <svg class="leaf-shadow" viewBox="0 0 300 400">
+              <g fill="currentColor">
+                <path d="M210 -10c-10 60-40 110-90 150 30-60 50-110 90-150z"/>
+                <path d="M180 60c-40 30-90 40-140 30 50-25 95-35 140-30z"/>
+                <path d="M190 120c10 50 0 100-30 140 0-50 10-95 30-140z"/>
+                <path d="M200 40c40 20 70 60 80 110-35-30-60-65-80-110z"/>
+                <path d="M150 170c-50 10-100 0-140-30 50 5 95 15 140 30z"/>
+                <path d="M120 140c-20 70-10 150 30 260-60-90-70-180-30-260z" opacity=".6"/>
+              </g>
+            </svg>
+            <div class="arch-light"></div>
+          </div>
+          <div class="arch arch-small">
+            <svg class="bottle" viewBox="0 0 120 200">
+              <defs>
+                <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#c98d6f"/><stop offset=".45" stop-color="#e9b99c"/><stop offset="1" stop-color="#b27156"/></linearGradient>
+              </defs>
+              <rect x="46" y="8" width="28" height="22" rx="5" fill="#2b211d"/>
+              <rect x="52" y="0" width="16" height="12" rx="4" fill="#3a2d27"/>
+              <path d="M38 34h44c8 0 14 6 14 14v130c0 8-6 14-14 14H38c-8 0-14-6-14-14V48c0-8 6-14 14-14z" fill="url(#gl)"/>
+              <rect x="34" y="84" width="52" height="54" rx="4" fill="#f6efe8" opacity=".9"/>
+              <text x="60" y="108" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="14" font-style="italic" fill="#2b211d">luma</text>
+              <path d="M44 120h32" stroke="#b8735f" stroke-width="1"/>
+              <path d="M32 48v120" stroke="#fff" stroke-opacity=".45" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+            <div class="pedestal"></div>
+          </div>
+          <svg class="badge" viewBox="0 0 120 120">
+            <defs><path id="circ" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+            <circle cx="60" cy="60" r="58" fill="#2b211d"/>
+            <text font-family="Jost, sans-serif" font-size="9.5" letter-spacing="3.2" fill="#f5efe8"><textPath href="#circ">RESERVÁ TU TURNO · CUIDATE · </textPath></text>
+            <path d="M60 44c-4 8-4 24 0 32 4-8 4-24 0-32z M44 60c8-4 24-4 32 0-8 4-24 4-32 0z" fill="#d4a48c"/>
+          </svg>
         </div>
       </div>
     </section>
 
     <div class="ribbon" aria-hidden="true">
       <div class="ribbon-track">
-        <span>Limpieza facial</span><span>Masajes descontracturantes</span><span>Depilación definitiva</span><span>Drenaje linfático</span><span>Peeling</span><span>Manos y pies</span>
-        <span>Limpieza facial</span><span>Masajes descontracturantes</span><span>Depilación definitiva</span><span>Drenaje linfático</span><span>Peeling</span><span>Manos y pies</span>
+        <span>Limpieza facial</span><span>Masajes descontracturantes</span><span>Depilación definitiva</span><span>Drenaje linfático</span><span>Peeling</span><span>Hidratación</span>
+        <span>Limpieza facial</span><span>Masajes descontracturantes</span><span>Depilación definitiva</span><span>Drenaje linfático</span><span>Peeling</span><span>Hidratación</span>
       </div>
     </div>
 
-    <section class="section" id="servicios">
+    <!-- PILARES -->
+    <section class="section intro">
       <div class="container">
-        <div class="head rv">
-          <p class="kicker">Servicios</p>
-          <h2>Elegí tu tratamiento.</h2>
-          <p>Precios de ejemplo para la demostración.</p>
+        <p class="statement rv">Creemos que cuidarte no es un lujo: es <em>un ritual</em>. Por eso cada turno empieza con una charla y termina con un seguimiento.</p>
+        <div class="pillars">
+          <div class="rv"><b>01</b><h3>Te escuchamos</h3><p>Antes de cada tratamiento charlamos sobre lo que buscás y lo que tu piel necesita.</p></div>
+          <div class="rv"><b>02</b><h3>Sin apuro</h3><p>Turnos con tiempo, para que disfrutes cada minuto y no te sientas en una cinta.</p></div>
+          <div class="rv"><b>03</b><h3>Seguimiento</h3><p>Te escribimos después para saber cómo te fue y recomendarte los próximos pasos.</p></div>
         </div>
-        <div class="menu">
-          <div class="menu-col rv">
-            <h3>Facial</h3>
-            <ul>
-              <li><span>Limpieza facial profunda<small>60 min</small></span><b>desde $28.000</b></li>
-              <li><span>Peeling suave<small>45 min</small></span><b>desde $32.000</b></li>
-              <li><span>Hidratación intensiva<small>50 min</small></span><b>desde $30.000</b></li>
-            </ul>
+      </div>
+    </section>
+
+    <!-- TRATAMIENTOS -->
+    <section class="section soft" id="tratamientos">
+      <div class="container">
+        <div class="head head-split">
+          <div>
+            <p class="kicker rv">Tratamientos</p>
+            <h2 class="rv">Elegí <em>tu tratamiento</em>.</h2>
           </div>
-          <div class="menu-col rv">
-            <h3>Corporal</h3>
-            <ul>
-              <li><span>Masaje descontracturante<small>60 min</small></span><b>desde $26.000</b></li>
-              <li><span>Drenaje linfático<small>50 min</small></span><b>desde $27.000</b></li>
-              <li><span>Depilación definitiva<small>por zona</small></span><b>desde $18.000</b></li>
-            </ul>
+          <p class="rv">Precios y duraciones de ejemplo para la demostración. Tocá “Reservar” y el tratamiento queda elegido en el formulario.</p>
+        </div>
+
+        <div class="tabs rv" data-tabs>
+          <div class="tab-list" role="tablist" aria-label="Categorías de tratamientos">
+            <button role="tab" id="t-facial" aria-controls="p-facial" aria-selected="true">Facial</button>
+            <button role="tab" id="t-corporal" aria-controls="p-corporal" aria-selected="false" tabindex="-1">Corporal</button>
+          </div>
+
+          <div class="menu" role="tabpanel" id="p-facial" aria-labelledby="t-facial">
+            <article class="treat">
+              <div class="treat-art t1" aria-hidden="true"></div>
+              <div class="treat-body">
+                <h3>Limpieza facial profunda</h3>
+                <p>Higiene, extracción suave e hidratación. Ideal para empezar a cuidar tu piel.</p>
+                <div class="treat-meta"><span>60 min</span><b>desde $28.000</b></div>
+              </div>
+              <a class="treat-cta" href="#reservar" data-fill="servicio=Limpieza facial profunda">Reservar</a>
+            </article>
+            <article class="treat">
+              <div class="treat-art t2" aria-hidden="true"></div>
+              <div class="treat-body">
+                <h3>Peeling suave</h3>
+                <p>Renueva la textura y unifica el tono, sin días de recuperación.</p>
+                <div class="treat-meta"><span>45 min</span><b>desde $32.000</b></div>
+              </div>
+              <a class="treat-cta" href="#reservar" data-fill="servicio=Peeling suave">Reservar</a>
+            </article>
+            <article class="treat">
+              <div class="treat-art t3" aria-hidden="true"></div>
+              <div class="treat-body">
+                <h3>Hidratación intensiva</h3>
+                <p>Activos que devuelven luminosidad y confort a pieles secas o cansadas.</p>
+                <div class="treat-meta"><span>50 min</span><b>desde $30.000</b></div>
+              </div>
+              <a class="treat-cta" href="#reservar" data-fill="servicio=Hidratación intensiva">Reservar</a>
+            </article>
+          </div>
+
+          <div class="menu" role="tabpanel" id="p-corporal" aria-labelledby="t-corporal" hidden>
+            <article class="treat">
+              <div class="treat-art t4" aria-hidden="true"></div>
+              <div class="treat-body">
+                <h3>Masaje descontracturante</h3>
+                <p>Libera tensiones de espalda y cuello con presión profunda y aceites tibios.</p>
+                <div class="treat-meta"><span>60 min</span><b>desde $26.000</b></div>
+              </div>
+              <a class="treat-cta" href="#reservar" data-fill="servicio=Masaje descontracturante">Reservar</a>
+            </article>
+            <article class="treat">
+              <div class="treat-art t5" aria-hidden="true"></div>
+              <div class="treat-body">
+                <h3>Drenaje linfático</h3>
+                <p>Técnica manual suave que ayuda a desinflamar y aliviar la sensación de pesadez.</p>
+                <div class="treat-meta"><span>50 min</span><b>desde $27.000</b></div>
+              </div>
+              <a class="treat-cta" href="#reservar" data-fill="servicio=Drenaje linfático">Reservar</a>
+            </article>
+            <article class="treat">
+              <div class="treat-art t6" aria-hidden="true"></div>
+              <div class="treat-body">
+                <h3>Depilación definitiva</h3>
+                <p>Sesiones por zona, con evaluación previa de tu tipo de piel.</p>
+                <div class="treat-meta"><span>por zona</span><b>desde $18.000</b></div>
+              </div>
+              <a class="treat-cta" href="#reservar" data-fill="servicio=Depilación definitiva">Reservar</a>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section soft" id="experiencia">
+    <!-- EXPERIENCIA -->
+    <section class="section" id="experiencia">
       <div class="container">
-        <div class="head rv">
-          <p class="kicker">La experiencia</p>
-          <h2>Pensado para que salgas mejor de lo que entraste.</h2>
+        <div class="head">
+          <p class="kicker rv">La experiencia</p>
+          <h2 class="rv">Pensado para que salgas <em>mejor de lo que entraste</em>.</h2>
         </div>
         <div class="gallery">
-          <figure class="g g1 rv"><div></div><figcaption>Sala de tratamientos</figcaption></figure>
-          <figure class="g g2 rv"><div></div><figcaption>Productos que usamos</figcaption></figure>
-          <figure class="g g3 rv"><div></div><figcaption>Recepción</figcaption></figure>
+          <figure class="g g1 rv"><div class="g-art"><span class="g-shape"></span></div><figcaption>Sala de tratamientos</figcaption></figure>
+          <figure class="g g2 rv"><div class="g-art"><span class="g-shape"></span></div><figcaption>Productos que usamos</figcaption></figure>
+          <figure class="g g3 rv"><div class="g-art"><span class="g-shape"></span></div><figcaption>Recepción</figcaption></figure>
+          <figure class="g g4 rv"><div class="g-art"><span class="g-shape"></span></div><figcaption>Rituales de bienestar</figcaption></figure>
         </div>
-        <div class="pillars">
-          <div class="rv"><b>01</b><h3>Te escuchamos</h3><p>Antes de cada tratamiento charlamos sobre lo que buscás.</p></div>
-          <div class="rv"><b>02</b><h3>Sin apuro</h3><p>Turnos con tiempo, para que no te sientas en una cinta.</p></div>
-          <div class="rv"><b>03</b><h3>Seguimiento</h3><p>Te escribimos después para saber cómo te fue.</p></div>
-        </div>
+        <p class="fine rv">Imágenes ilustrativas. En la web real se usan fotos de tu centro.</p>
+        <ul class="benefits">
+          <li class="rv"><b>Productos profesionales</b><span>Seleccionados según tu tipo de piel.</span></li>
+          <li class="rv"><b>Ambiente sereno</b><span>Música suave, aromas y luz cálida.</span></li>
+          <li class="rv"><b>Higiene impecable</b><span>Material descartable y protocolos claros.</span></li>
+          <li class="rv"><b>Turnos puntuales</b><span>Respetamos tu tiempo.</span></li>
+        </ul>
       </div>
     </section>
 
-    <section class="section" id="regalo">
-      <div class="container gift rv">
+    <!-- REGALO -->
+    <section class="section gift-sec" id="regalo">
+      <div class="container gift">
         <div>
-          <p class="kicker">Regalá Luma</p>
-          <h2>Una tarjeta de regalo para quien se lo merece.</h2>
-          <p>Elegís el monto o el tratamiento y te la mandamos lista para regalar por WhatsApp.</p>
+          <p class="kicker rv">Regalá Luma</p>
+          <h2 class="rv">Una tarjeta de regalo para <em>quien se lo merece</em>.</h2>
+          <p class="rv gift-p">Elegís el monto o el tratamiento y te la mandamos lista para regalar por WhatsApp. Ideal para cumpleaños, aniversarios y fechas especiales.</p>
+          <a class="btn btn-light rv" href="#reservar" data-fill="servicio=Tarjeta de regalo">Quiero regalar una tarjeta</a>
         </div>
-        <div class="gift-card" aria-hidden="true">
-          <span>luma<i>·</i>estética</span>
-          <strong>Tarjeta de regalo</strong>
-          <small>Válida por 90 días</small>
+        <div class="gift-card-wrap rv" aria-hidden="true">
+          <div class="gift-card" data-tilt>
+            <span class="gc-logo">luma<i>·</i>estética</span>
+            <span class="gc-shine"></span>
+            <strong>Tarjeta de regalo</strong>
+            <span class="gc-row"><small>Para: alguien especial</small><small>Válida por 90 días</small></span>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- RESERVAR -->
     <section class="section reserve" id="reservar">
       <div class="container split">
-        <div class="head rv">
-          <p class="kicker">Reservar</p>
-          <h2>Tu turno, en dos minutos.</h2>
-          <p>Elegí el servicio y el día. Te confirmamos por WhatsApp.</p>
+        <div>
+          <p class="kicker rv">Reservar</p>
+          <h2 class="rv">Tu turno, <em>en dos minutos</em>.</h2>
+          <p class="rv section-p">Elegí el tratamiento y el día. Te confirmamos por WhatsApp.</p>
+          <dl class="hours rv">
+            <div><dt>Martes a viernes</dt><dd>10 a 20 h</dd></div>
+            <div><dt>Sábados</dt><dd>10 a 14 h</dd></div>
+            <div><dt>Domingos y lunes</dt><dd>Cerrado</dd></div>
+          </dl>
+          <p class="address rv">Calle Ejemplo 456, Río Cuarto</p>
         </div>
-        <form class="d-form panel rv" data-wa="Hola Luma, quiero reservar un turno.">
+        <form class="d-form panel rv" data-wa="Hola Luma, quiero reservar un turno." aria-label="Formulario de reserva">
           <label class="d-field">Tu nombre
             <input name="nombre" required autocomplete="given-name" data-label="Nombre" placeholder="Ej.: Sofía">
           </label>
-          <label class="d-field">Servicio
+          <label class="d-field">Tratamiento
             <select name="servicio" required data-label="Servicio">
-              <option value="">Elegí un servicio</option>
+              <option value="">Elegí un tratamiento</option>
               <option>Limpieza facial profunda</option>
               <option>Peeling suave</option>
               <option>Hidratación intensiva</option>
@@ -158,29 +280,35 @@
             <label class="d-field">Día
               <input type="date" name="dia" required data-label="Día">
             </label>
-            <fieldset class="d-field" data-label="Horario" style="border:0;padding:0">
-              <legend style="margin-bottom:.4rem">Horario</legend>
+            <fieldset class="d-field" data-label="Horario">
+              <legend>Horario</legend>
               <div class="d-chips">
                 <label><input type="radio" name="hora" value="Mañana" checked> Mañana</label>
                 <label><input type="radio" name="hora" value="Tarde"> Tarde</label>
               </div>
             </fieldset>
           </div>
-          <button class="btn btn-dark" type="submit">Reservar por WhatsApp</button>
+          <button class="btn btn-dark btn-block" type="submit">
+            <svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+            Reservar por WhatsApp
+          </button>
+          <p class="d-form-note">Te confirmamos el horario exacto por WhatsApp.</p>
         </form>
       </div>
     </section>
 
+    <!-- PREGUNTAS -->
     <section class="section" id="preguntas">
       <div class="container split">
-        <div class="head rv">
-          <p class="kicker">Preguntas</p>
-          <h2>Antes de venir.</h2>
+        <div>
+          <p class="kicker rv">Preguntas</p>
+          <h2 class="rv">Antes <em>de venir</em>.</h2>
         </div>
-        <div class="faq rv">
-          <details><summary>¿Tengo que llevar algo?</summary><p>No. Tenemos todo lo necesario. Solo vení unos minutos antes.</p></details>
-          <details><summary>¿Puedo cambiar mi turno?</summary><p>Sí, avisanos por WhatsApp con 24 horas de anticipación.</p></details>
-          <details><summary>¿Cómo pago?</summary><p>Efectivo, transferencia o tarjeta.</p></details>
+        <div class="faq">
+          <details class="rv"><summary>¿Tengo que llevar algo?</summary><p>No. Tenemos todo lo necesario. Solo vení unos minutos antes.</p></details>
+          <details class="rv"><summary>¿Puedo cambiar mi turno?</summary><p>Sí, avisanos por WhatsApp con 24 horas de anticipación.</p></details>
+          <details class="rv"><summary>¿Cómo pago?</summary><p>Efectivo, transferencia o tarjeta.</p></details>
+          <details class="rv"><summary>¿Cuánto dura la tarjeta de regalo?</summary><p>Es válida por 90 días desde que la recibís.</p></details>
         </div>
       </div>
     </section>
@@ -189,23 +317,49 @@
   <footer class="foot">
     <div class="container foot-inner">
       <span class="logo">luma<i>·</i>estética</span>
-      <span>Calle Ejemplo 456, Río Cuarto · Mar a sáb</span>
+      <span>Calle Ejemplo 456, Río Cuarto · Martes a sábado</span>
     </div>
   </footer>
-  <div class="demo-foot">Demo hecha por <a href="../../">Ignacio Cena Webs</a>. ¿Querés una así para tu negocio? <a href="https://wa.me/5493584250898?text=Hola%20Ignacio%2C%20vi%20la%20demo%20de%20est%C3%A9tica" target="_blank" rel="noopener">Escribime</a></div>
+  <div class="demo-foot">
+    <p><strong>Demo diseñada por <a href="../../" target="_top">Ignacio Cena Webs</a>.</strong> Luma Estética, sus precios, dirección y datos son ficticios.</p>
+    <p>¿Querés una web así para tu centro? <a href="https://wa.me/5493584250898?text=Hola%20Ignacio%2C%20estuve%20viendo%20tu%20web%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20para%20desarrollar%20una%20p%C3%A1gina%20para%20mi%20negocio.%20Vi%20la%20demo%20de%20est%C3%A9tica." target="_blank" rel="noopener">Escribile a Ignacio por WhatsApp</a></p>
+  </div>
+
+  <a class="demo-back" href="../../#demos" target="_top" aria-label="Volver al portfolio de Ignacio Cena Webs"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></b><span>Volver al portfolio</span></a>
 
   <a class="wa-fab" href="#reservar" aria-label="Reservar por WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
   </a>
 
-  <dialog class="wa-modal" aria-label="Vista previa del mensaje">
+  <dialog class="wa-modal" aria-label="Vista previa del mensaje de WhatsApp">
     <div class="wa-sheet">
       <div class="wa-head"><span class="wa-av">LE</span><div>Luma Estética<small>Así llega tu reserva al WhatsApp del centro</small></div></div>
       <div class="wa-body"><div class="wa-bubble"><span></span><time></time></div></div>
-      <div class="wa-note">En la web real, este botón abre WhatsApp con el mensaje listo para enviar.<button type="button" data-close>Entendido</button></div>
+      <div class="wa-note">
+        <p>Esto es una demo: en la web real, este botón abre WhatsApp con el mensaje listo para enviar al centro.</p>
+        <div class="wa-actions">
+          <a href="https://wa.me/5493584250898?text=Hola%20Ignacio%2C%20estuve%20viendo%20tu%20web%20y%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20para%20desarrollar%20una%20p%C3%A1gina%20para%20mi%20negocio.%20Prob%C3%A9%20las%20reservas%20de%20la%20demo%20de%20est%C3%A9tica." target="_blank" rel="noopener">Quiero esto para mi negocio</a>
+          <button type="button" data-close>Entendido</button>
+        </div>
+      </div>
     </div>
   </dialog>
 
-  <script defer src="../demo.js?v=20261212b"></script>
+  <script>
+    // Tarjeta de regalo: leve inclinación siguiendo el mouse
+    window.__DEMO_INIT__ = function () {
+      var card = document.querySelector("[data-tilt]");
+      if (!card || !matchMedia("(hover: hover) and (pointer: fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var wrap = card.parentElement;
+      wrap.addEventListener("mousemove", function (e) {
+        var r = wrap.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        card.style.transform = "rotateY(" + (x * 14).toFixed(1) + "deg) rotateX(" + (-y * 14).toFixed(1) + "deg)";
+        card.style.setProperty("--gx", ((x + .5) * 100).toFixed(0) + "%");
+      });
+      wrap.addEventListener("mouseleave", function () { card.style.transform = ""; });
+    };
+  </script>
+  <script defer src="../demo.js?v=20261212q"></script>
 </body>
 </html>
