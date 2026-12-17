@@ -7,6 +7,7 @@ Es HTML, CSS y JavaScript sin build ni dependencias, y está lista para GitHub P
 
 ```
 index.html            Web principal
+ia/                   Landing de soluciones con IA (usa styles.css y main.js de la raíz + ia.css, ia.js y su manifest.js)
 styles.css / main.js  Estilos e interacciones de la web principal
 lib/manifest.js       Precios que usa la calculadora
 demos/                Demos (demo-base.css y demo.js compartidos + una carpeta por demo)
@@ -64,3 +65,12 @@ python -m http.server 8000
 ```
 
 Después entrá a `http://localhost:8000/`. Si abrís `index.html` con doble clic, algunos navegadores pueden no mostrar bien las vistas previas de las demos. En GitHub Pages funcionan normalmente.
+
+## Landing de IA
+
+Está en `ia/` y queda publicada en `https://nachocena0.github.io/ignacio-cena-webs/ia/`.
+
+- Textos y precios: `ia/index.html` (sección Planes y preguntas frecuentes).
+- Mensaje de WhatsApp del formulario: `ia/manifest.js`.
+- Calculadora de tiempo perdido: `ia/ia.js`.
+- Estilos propios (hero, soluciones): `ia/ia.css`. El resto sale de `styles.css` de la raíz, así que un cambio de colores ahí afecta a las dos webs.
