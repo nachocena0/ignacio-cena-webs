@@ -136,7 +136,7 @@
   }
 
   /* ---------- Menú: indicador de sección activa + brillo de fondo ---------- */
-  const GLOW = { orange: "rgba(255,107,44,.12)", none: "rgba(255,107,44,.04)" };
+  const GLOW = { orange: "rgba(47,123,255,.12)", none: "rgba(47,123,255,.04)" };
   function initSpy() {
     const secs = $$("main > section[id]");
     const wrap = $("[data-navlinks]");
