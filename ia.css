@@ -68,3 +68,10 @@
 @media (prefers-reduced-motion: reduce) {
   .ai-diag-row b::after, .ai-s.is-active .ai-in, .ai-s.is-active .ai-out { animation: none; }
 }
+
+/* Nota: también hacemos la web */
+.ai-web-note { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.1rem; margin: -2rem 0 clamp(3.5rem, 7vw, 5.5rem); padding: 1.1rem 1.3rem; border-radius: var(--r); background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: .95rem; color: #4a453f; }
+.ai-web-note svg { width: 26px; height: 26px; flex: none; color: var(--accent-deep); }
+.ai-web-note span { flex: 1 1 280px; }
+.ai-web-note b { color: var(--cream-ink); }
+.ai-web-note a { padding: .5rem 1rem; border-radius: 999px; background: var(--cream-ink); color: var(--cream); font-weight: 600; font-size: .88rem; }

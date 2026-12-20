@@ -1,16 +1,17 @@
-# Ignacio Cena Webs
+# Ignacio Cena IA
 
-Web del estudio y 3 demos navegables (clínica dental, centro de estética y peluquería/barbería).
+Web de la agencia de agentes de IA y 3 demos navegables (clínica dental, centro de estética y peluquería/barbería), cada una con un asistente con IA simulado que se puede probar.
 Es HTML, CSS y JavaScript sin build ni dependencias, y está lista para GitHub Pages.
 
 ## Estructura
 
 ```
 index.html            Web principal
-ia/                   Landing de soluciones con IA (usa styles.css y main.js de la raíz + ia.css, ia.js y su manifest.js)
 styles.css / main.js  Estilos e interacciones de la web principal
-lib/manifest.js       Precios que usa la calculadora
-demos/                Demos (demo-base.css y demo.js compartidos + una carpeta por demo)
+ia.css / ia.js        Piezas propias de la agencia (hero, soluciones, calculadora de tiempo perdido)
+lib/manifest.js       WhatsApp y mensaje del formulario de contacto
+ia/                   Redirige a la página principal (era la landing de prueba)
+demos/                Demos (demo-base.css, demo.js y agent.js compartidos + una carpeta por demo)
 assets/img/           favicon.svg y og-image.png (imagen para compartir en redes)
 .nojekyll             Necesario para GitHub Pages
 ```
@@ -43,10 +44,9 @@ Si querés, agregá también `<link rel="canonical" href="https://TU-URL/">`.
 
 ## Cambiar precios o contacto
 
-- Precios visibles: `index.html`, sección Planes. El FAQ y los datos estructurados del `<head>` también mencionan precios.
-- Precios que usa la calculadora: `lib/manifest.js`.
+- Precios visibles: `index.html`, sección Planes. El FAQ también menciona precios.
 - WhatsApp y mail: buscá `5493584250898` y `ignaciocenawebs@gmail.com` en `index.html` y en `demos/*/index.html`.
-- Después de cada cambio, cambiá el número `?v=20261212q` en todos los `index.html`, por ejemplo a `?v=20270105a`, para que los navegadores carguen la versión nueva.
+- Después de cada cambio, cambiá el número `?v=20261220a` en todos los `index.html`, por ejemplo a `?v=20270105a`, para que los navegadores carguen la versión nueva.
 
 ## Demos
 
@@ -66,11 +66,6 @@ python -m http.server 8000
 
 Después entrá a `http://localhost:8000/`. Si abrís `index.html` con doble clic, algunos navegadores pueden no mostrar bien las vistas previas de las demos. En GitHub Pages funcionan normalmente.
 
-## Landing de IA
+## Asistente con IA de las demos
 
-Está en `ia/` y queda publicada en `https://nachocena0.github.io/ignacio-cena-webs/ia/`.
-
-- Textos y precios: `ia/index.html` (sección Planes y preguntas frecuentes).
-- Mensaje de WhatsApp del formulario: `ia/manifest.js`.
-- Calculadora de tiempo perdido: `ia/ia.js`.
-- Estilos propios (hero, soluciones): `ia/ia.css`. El resto sale de `styles.css` de la raíz, así que un cambio de colores ahí afecta a las dos webs.
+`demos/agent.js` es un asistente **simulado**: responde con reglas y no llama a ninguna IA, así que no tiene costo. Lo que sabe cada negocio está en el bloque `window.__AGENT__` de cada `demos/*/index.html` (saludo, preguntas frecuentes, servicios, días y horarios para reservar). Con `?agente=1` en la dirección, el chat se abre solo.
